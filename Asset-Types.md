@@ -20,6 +20,11 @@ An audio file. The engine only recognizes files with the ".WAV" extension as aud
 
 Uncompressed PCM data is typically used for short sound effects and voice audio. Compressed MP3 data is used for longer music files, to save space.
 
+### Web Pages (.HTML Files)
+When search results are viewed in the in-game Sidney computer system, the articles for each search result are actually defined in valid HTML pages that can be opened and read in a normal web browser.
+
+The engine isn't able to render any and all HTML tags, but it does support the basics: head, body, paragraph, links, fonts and font sizes.
+
 ## 3D Assets
 These assets are used to define and render the 3D content in the game.
 
@@ -44,5 +49,57 @@ Having scene lightmaps be separate from the scene geometry is a nice/clever opti
 
 This asset is really just a series of BMP texture assets that are stored within a single binary file. At runtime, it's expected that the surface count in the BSP asset matches the texture count in the lightmap asset. Each surface in the BSP then uses the corresponding texture in the MUL asset (e.g. surface index 0 in the BSP uses lightmap texture 0 in the MUL asset).
 
+### Scenes (.SCN Files)
+This is a strange little "glue" asset that appears to be exported alongside the BSP asset. It mainly lists the names of objects that exist in the BSP geometry, and also provides a list of lights and fairly detailed info about each light (such as position, direction, color, intensity, etc).
 
+It can also specify the textures that are used for the scene's skybox, but this data is also sometimes defined in Scene Init Files (SIFs).
 
+My guess is that perhaps these were intended to enable complex lighting, but the tech was not there to make it playable. Still, perhaps the lighting data that exists here can be used for something, someday...
+
+## Animation Assets
+These assets are used to animate various objects in the game.
+
+### Animations (.ANM Files)
+These are text files that act as the entry to the entire game's animation system. You usually specify one of these files to play an animation. These files specify the timing of the animation and coordinate various types of animation actions, such as:
+
+* Playing a 3D model animation (ACT)
+* Playing a sound effect or music (WAV or STK)
+* Toggling 3D model or BSP geometry visibility on or off.
+* Changing the texture assigned to a 3D model or BSP geometry.
+
+### Mother-of-All Animations (.MOM Files)
+These are very similar to Animation (ANM) assets. In fact, the syntax seems to be identical. It's possible that MOM animations have more features or behave differently under-the-hood in the original game. But in the recreated engine, they are essentially identical to ANM assets.
+
+### Vertex Animations (.ACT Files)
+These are binary files that contain 3D model vertex animation data. Animation data consists of defining the positions of vertices at various keyframes during the animation. At runtime, the 3D model vertices are interpolated between those keyframes.
+
+The animation data can either be uncompressed or compressed. The majority of assets in the game are compressed. The compression technique is to store a delta from the previous keyframe as opposed to storing each keyframe's full vertex data.
+
+Each ACT file is associated with a particular 3D Model (MOD) file via a naming convention. For example, the `GAB_GABDINPOUR.ACT` vertex animation asset is meant to be played on the `GAB.MOD` 3D model.
+
+### Sequences (.SEQ Files)
+Specified either sets of textures (BMP) or animations (ANM) to play in sequence. 
+
+One example of this is on the timeblock screens, where the text animates in over a few frames. This is actually a series of textures that are shown in sequence.
+
+But overall, this asset type is used very infrequently. I haven't yet seen an in-game use of the animation sequences. It's possible these assets were created, but never used.
+
+## Game Logic Assets
+These assets are used to define the game's gameplay behavior and logic.
+
+### Sheep Scripts (.SHP Files)
+A Sheep Script is a file that contains instructions in the engine's proprietary Sheep scripting language. This allows designers, scripters, and modders to create or change game logic without recompiling the entire engine.
+
+The engine supports either pre-compiled or text-based scripts. If a text-based script is loaded, it is simply compiled on-the-fly before being executed.
+
+The functions in a Sheep Script are typically called in response to in-game actions or events. There is a fairly exhaustive API that allows functions to perform complex logic and scripted sequences in-game (e.g. play animations, play sounds, add score, change locations, add inventory items, etc).
+
+### Noun/Verb/Case Definitions (.NVC Files)
+NVC files define the core of the game logic in an adventure game like GK3. These text files consist of a series of lines where each line specifies:
+
+1. An object in the scene that you can interact with (i.e. the Noun).
+2. An action that you can perform on the object (i.e. the Verb).
+3. The conditions under which this verb can be performed on this noun (i.e. the Case).
+4. The script to execute when the player chooses to perform the verb on the noun.
+
+Both the case and the associated script are Sheep Script (SHP), so fairly complex conditions and actions can be defined. For example, if the player clicks on the PUDDING object, allow the EAT verb only if the player has already eaten their meat (as determined by checking game flags in the case script). If the player chooses the EAT verb on the PUDDING, run a script that walks the player character over to the pudding in the 3D scene and plays an "eat pudding" animation.
