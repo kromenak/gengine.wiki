@@ -1,5 +1,7 @@
 G-Engine (both the original and the recreation hosted in this repo) is a data-driven engine that supports a variety of asset types. This page summarizes the different types of assets supported and how they relate to one another. This info can be useful for modding GK3 or developing entirely new content.
 
+(NOTE: this page is currently a WIP - the info below is not yet fully fleshed out.)
+
 ## Core Assets
 These are low-level assets that act as building-blocks for other types of assets. These asset types are not unique to GK3 or G-Engine, and the OS probably supports opening these files with existing tools.
 
