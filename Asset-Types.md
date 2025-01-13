@@ -63,13 +63,6 @@ The animation data can either be uncompressed or compressed. The majority of ass
 
 Each ACT file is associated with a particular 3D Model (MOD) file via a naming convention. For example, the `GAB_GABDINPOUR.ACT` vertex animation asset is meant to be played on the `GAB.MOD` 3D model.
 
-### G-Engine Auto Scripts (.GAS Files)
-These text files blur the line between game logic and animation. These are essentially a very simple list of instructions that allow you to script the behavior of an object in the scene. A limited set of keywords are supported to enable looping animations, randomly picking an animation from a list, walking between a set of positions in the current scene, etc.
-
-These are often used to script fairly simple idle animations and behaviors. For example, characters typically have GAS scripts defined to specify their idle animations when doing nothing, when talking to someone, and when listening to someone talk. Animated props in the scene (such as a ceiling fan) may also have a GAS script to tell it to loop its animation indefinitely.
-
-Though GAS scripts allow some basic animation and movement related logic, anything more complex should probably use a Sheep Script (SHP).
-
 ### Sequences (.SEQ Files)
 Specified either sets of textures (BMP) or animations (ANM) to play in sequence. 
 
@@ -96,6 +89,13 @@ NVC files define the core of the game logic in an adventure game like GK3. These
 4. The script to execute when the player chooses to perform the verb on the noun.
 
 Both the case and the associated script are Sheep Script (SHP), so fairly complex conditions and actions can be defined. For example, if the player clicks on the PUDDING object, allow the EAT verb only if the player has already eaten their meat (as determined by checking game flags in the case script). If the player chooses the EAT verb on the PUDDING, run a script that walks the player character over to the pudding in the 3D scene and plays an "eat pudding" animation.
+
+### G-Engine Auto Scripts (.GAS Files)
+These text files blur the line between game logic and animation. These are essentially a very simple list of instructions that allow you to script the behavior of an object in the scene. A limited set of keywords are supported to enable looping animations, randomly picking an animation from a list, walking between a set of positions in the current scene, etc.
+
+These are often used to script fairly simple idle animations and behaviors. For example, characters typically have GAS scripts defined to specify their idle animations when doing nothing, when talking to someone, and when listening to someone talk. Animated props in the scene (such as a ceiling fan) may also have a GAS script to tell it to loop its animation indefinitely.
+
+Though GAS scripts allow some basic animation and movement related logic, anything more complex should probably use a Sheep Script (SHP).
 
 ### Scene Init Files (.SIF Files)
 Scene Init Files are text files that are used to load scenes in an intelligent way based on the current state of the game. This involves taking into account the current timeblock and other game progress flags and indicators.
