@@ -156,6 +156,8 @@ These assets are used to implement UI in the game.
 ### Fonts (.FON Files)
 This is a text file that contains the definition for a font, such as the characters that exist in the font and what texture asset (BMP) is used to render the font. If no texture asset is specified, it is assumed that the texture has the same name as the font.
 
+A font texture should consist of sequences of font glyphs in one or more rows. The glyphs in the texture must match the list of characters specified in the font asset. At runtime, the glyph to display is calculated by finding the index of the glyph in the font asset and correlating that to a portion of the font texture.
+
 ### Cursors (.CUR Files)
 Defines a mouse cursor asset. This includes the appearance by specifying a texture (BMP) asset. Other properties include the cursor's hotspot position, opacity, and animation parameters. That's right - cursors can be static or animated. Animated cursors consist of multiple images baked into a single texture.
 
@@ -204,5 +206,15 @@ Text files, mostly in INI format, used to define how various UI screens work.
 
 | File | Description|
 | -------- | ------- |
-
+| ESIDNEY.TXT | Sidney computer system English localizations. |
+| ESIDNEYEMAIL.TXT | Sidney computer system English localizations for emails. |
+| ESTRINGS.TXT | English localizations. |
+| HELPSCREEN.TXT | Defines layout of the help screen UIs. |
+| INVENTORYSPRITES.TXT | Maps inventory item names to the UI sprites (BMP) that represent them. |
+| KEYBOARD.TXT | Maps keyboard keys to their display names. |
+| MSGBOX.TXT | Defines layout of reusable message box. |
 | PATHDATA.TXT | Defines the paths between locations on the driving screen; used to show driving blips in correct spots.  |
+| RC_LAYOUT.TXT | Defines layout of the in-game options UI. |
+| SIDNEYDIALOG.TXT | Defines conditions where visiting certain Sidney search results will cause in-game dialogue to play. |
+| SIDSEARCH.TXT | Maps search terms to specific Sidney results (HTML) pages. |
+| VERBS.TXT | Maps in-game verbs to the UI sprites (BMP) that represent them. |
