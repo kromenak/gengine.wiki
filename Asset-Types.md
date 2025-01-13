@@ -1,6 +1,12 @@
 G-Engine (both the original and the recreation hosted in this repo) is a data-driven engine that supports a variety of asset types. This page summarizes the different types of assets supported and how they relate to one another. This info can be useful for modding GK3 or developing entirely new content.
 
-(NOTE: this page is currently a WIP - the info below is not yet fully fleshed out.)
+## Engine Assets
+These are low-level engine assets that are used by most other assets in the game or don't make sense elsewhere.
+
+### Asset Archives (.BRN Files)
+GK3 doesn't ship all its assets as loose files. Instead, all the assets are packed into giant binary asset archives called "barns". Loading individual assets from monolithic binary archive files has some benefits for security and performance.
+
+All other engine asset types discussed here are contained within barn files. However, it is possible to extract assets from barn files, and it's even possible to override barn file assets (if you want to provide your own customized version, for example).
 
 ### Images (.BMP Files)
 An image/texture file. Three types of BMP files are supported:
@@ -161,3 +167,42 @@ The engine isn't able to render any and all HTML tags, but it does support the b
 ### Tooltip Styles (.TIP Files)
 Throughout GK3, you can hover the mouse over iconographic UI elements and see a tooltip explaining what the icon means. These tooltip style assets define how a tooltip should look - things like the font to use, background color, how quickly it fades in and out, etc.
 
+## Config and Misc Assets
+GK3 also uses a variety of miscellaneous files to store configurations. Configurations are usually stored as INI format files.
+
+### Configs (.CFG Files)
+Configs are text based files (in INI format) that provide some data used by the engine at runtime. There are only three used by the game.
+| File | Description|
+| -------- | ------- |
+| GAME.CFG | Global game engine config options. Notably, defines the max score and 3D volume parameters.  |
+| DISCMAP.CFG | Specifies which disk video files are located on, if using a CD drive. |
+| HARDWARE.CFG | Various video configs to overcome 90s graphics card bugs.  |
+
+### Mechanism Text Files (.TXT Files)
+Text files, mostly in INI format, used to describe the behavior of various mechanisms in the game.
+
+| File | Description|
+| -------- | ------- |
+| BINOCS.TXT | INI that defines where you can use the binoculars and what happens when you do. |
+| GPS.TXT | Defines the UI elements of the GPS system. Also defines where the GPS can be used and when it triggers in-game events. |
+| PENDULUM.TXT | Defines behavior of the stupid swinging pendulum puzzle near the end of the game. |
+
+### Character Text Files (.TXT Files)
+Text files, mostly in INI format, used to define characters and describe their behavior.
+
+| File | Description|
+| -------- | ------- |
+| CHARACTERS.TXT | Defines each character in the game and important data for them to function. |
+| FACES.TXT | Defines character face parameters, such as eye colors, blink frequency, etc. |
+| FLOORMAP.TXT | Maps specific floor texture (BMP) names to certain categories of floor (carpet, tile, grass, etc) |
+| FONTCOLOR.TXT | Maps character names to the font color used for their subtitles. |
+| FOOTSTEPS.TXT | Defines what sounds (WAV) should be used for footsteps based on shoe type and floor type. |
+| FOOTSCUFFS.TXT | Similar to FOOTSTEPS.TXT. |
+
+### UI Text Files (.TXT Files)
+Text files, mostly in INI format, used to define how various UI screens work.
+
+| File | Description|
+| -------- | ------- |
+
+| PATHDATA.TXT | Defines the paths between locations on the driving screen; used to show driving blips in correct spots.  |
