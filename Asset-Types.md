@@ -2,9 +2,6 @@ G-Engine (both the original and the recreation hosted in this repo) is a data-dr
 
 (NOTE: this page is currently a WIP - the info below is not yet fully fleshed out.)
 
-## Core Assets
-These are low-level assets that act as building-blocks for other types of assets. These asset types are not unique to GK3 or G-Engine, and the OS probably supports opening these files with existing tools.
-
 ### Images (.BMP Files)
 An image/texture file. Three types of BMP files are supported:
 
@@ -13,19 +10,6 @@ An image/texture file. Three types of BMP files are supported:
 3. A proprietary(?) compressed image format.
 
 Usually, uncompressed 24-bit RGB BMPs are used for UI elements. Uncompressed palettized 8-bit BMPs are used for some esoteric cases, such as walkable areas for different scenes. The compressed image format is used for 3D model and scene textures.
-
-### Audio (.WAV Files)
-An audio file. The engine only recognizes files with the ".WAV" extension as audio files, but two types of audio data are supported:
-
-1. Uncompressed PCM data.
-2. Compressed MP3 data.
-
-Uncompressed PCM data is typically used for short sound effects and voice audio. Compressed MP3 data is used for longer music files, to save space.
-
-### Web Pages (.HTML Files)
-When search results are viewed in the in-game Sidney computer system, the articles for each search result are actually defined in valid HTML pages that can be opened and read in a normal web browser.
-
-The engine isn't able to render any and all HTML tags, but it does support the basics: head, body, paragraph, links, fonts and font sizes.
 
 ## 3D Assets
 These assets are used to define and render the 3D content in the game.
@@ -79,6 +63,13 @@ The animation data can either be uncompressed or compressed. The majority of ass
 
 Each ACT file is associated with a particular 3D Model (MOD) file via a naming convention. For example, the `GAB_GABDINPOUR.ACT` vertex animation asset is meant to be played on the `GAB.MOD` 3D model.
 
+### G-Engine Auto Scripts (.GAS Files)
+These text files blur the line between game logic and animation. These are essentially a very simple list of instructions that allow you to script the behavior of an object in the scene. A limited set of keywords are supported to enable looping animations, randomly picking an animation from a list, walking between a set of positions in the current scene, etc.
+
+These are often used to script fairly simple idle animations and behaviors. For example, characters typically have GAS scripts defined to specify their idle animations when doing nothing, when talking to someone, and when listening to someone talk. Animated props in the scene (such as a ceiling fan) may also have a GAS script to tell it to loop its animation indefinitely.
+
+Though GAS scripts allow some basic animation and movement related logic, anything more complex should probably use a Sheep Script (SHP).
+
 ### Sequences (.SEQ Files)
 Specified either sets of textures (BMP) or animations (ANM) to play in sequence. 
 
@@ -105,3 +96,68 @@ NVC files define the core of the game logic in an adventure game like GK3. These
 4. The script to execute when the player chooses to perform the verb on the noun.
 
 Both the case and the associated script are Sheep Script (SHP), so fairly complex conditions and actions can be defined. For example, if the player clicks on the PUDDING object, allow the EAT verb only if the player has already eaten their meat (as determined by checking game flags in the case script). If the player chooses the EAT verb on the PUDDING, run a script that walks the player character over to the pudding in the 3D scene and plays an "eat pudding" animation.
+
+### Scene Init Files (.SIF Files)
+Scene Init Files are text files that are used to load scenes in an intelligent way based on the current state of the game. This involves taking into account the current timeblock and other game progress flags and indicators.
+
+For example, when loading the "R25" location in GK3, the exact set of data that should be loaded depends on a variety of factors. The SIF files for the R25 location determine exactly what should be loaded based on the state of the game:
+
+* If it is a night timeblock, load use the nighttime BSP lightmaps (MUL) instead of the daytime ones.
+* If this is a timeblock in which you play as Grace, use a different soundtrack.
+* If the internal tracking variable shows that the closet was left open, initialize it in the open state.
+* Show or hide various models depending on the current timeblock or whether the player has already taken certain items.
+
+SIF files are the "point of entry" for any scene that is loaded in GK3. They tie together a lot of other assets:
+
+* The SIF specifies which Scene asset (SCN) to use, which in turn dictates the BSP and BSP lightmap to use.
+* The SIF specifies walk and camera boundaries.
+* The SIF decides which 3D models will be loaded or visible, and what Noun to associate with each for NVC usage.
+* The SIF decides which NVC files to load, which in turn drive the logic for what's clickable in the scene and what verbs are available.
+
+Each location has a "general SIF" that is always used when that location is loaded. For example, the "R25" location has a corresponding `R25.SIF` asset. However, the game also conditionally loads certain SIFs to customize game logic based on timeblock. For example, if the timeblock is Day 1 12PM, the game would also try to load `R25_112P.SIF` as well.
+
+## Audio Assets
+These assets all relate to playing audio in the game.
+
+### Audio (.WAV Files)
+An audio file. The engine only recognizes files with the ".WAV" extension as audio files, but two types of audio data are supported:
+
+1. Uncompressed PCM data.
+2. Compressed MP3 data.
+
+Uncompressed PCM data is typically used for short sound effects and voice audio. Compressed MP3 data is used for longer music files, to save space.
+
+### VO "License Plate" Audio
+GK3 contains a large number of files that appear to be randomly named. The docs sometimes refer to these as "license plates", I presume because they resemble license plate numbers.
+
+These files are actually WAV audio files. Even though the extension is wrong, renaming it shows it to be a simple WAV.
+
+All these files represent dialogue and voice over WAV files. I have no idea why they are named this way, but I imagine that whatever pipeline was in place for getting VO assets from the audio recording studio and ready for in-game use would generate these files.
+
+### Soundtracks (.STK Files)
+A text file that controls the playback of one or more audio (WAV) files to dynamically generate longer music tracks. A lot of music in GK3 is not made up of single large tracks - instead, smaller musical riffs are used and pieced together using the logic in these soundtrack assets.
+
+Soundtrack files have functionality to randomly select from a set of audio files, to fade in or fade out, to wait some time until playing the next piece of audio, etc.
+
+### Dialogue (.YAK Files)
+A text file the correlates voice over audio files with in-game subtitles. The file syntax is nearly identical to Animation (ANM) assets, and they ultimately use the same system internally.
+
+One thing to note is that the first letter of the YAK's filename indicates what language it is for (E for English). The remaining letters in the filename correspond to the license plate for the associated VO audio file.
+
+## UI Assets
+These assets are used to implement UI in the game.
+
+### Fonts (.FON Files)
+This is a text file that contains the definition for a font, such as the characters that exist in the font and what texture asset (BMP) is used to render the font. If no texture asset is specified, it is assumed that the texture has the same name as the font.
+
+### Cursors (.CUR Files)
+Defines a mouse cursor asset. This includes the appearance by specifying a texture (BMP) asset. Other properties include the cursor's hotspot position, opacity, and animation parameters. That's right - cursors can be static or animated. Animated cursors consist of multiple images baked into a single texture.
+
+### Web Pages (.HTML Files)
+When search results are viewed in the in-game Sidney computer system, the articles for each search result are actually defined in valid HTML pages that can be opened and read in a normal web browser.
+
+The engine isn't able to render any and all HTML tags, but it does support the basics: head, body, paragraph, links, fonts and font sizes.
+
+### Tooltip Styles (.TIP Files)
+Throughout GK3, you can hover the mouse over iconographic UI elements and see a tooltip explaining what the icon means. These tooltip style assets define how a tooltip should look - things like the font to use, background color, how quickly it fades in and out, etc.
+
