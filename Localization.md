@@ -30,3 +30,4 @@ Here is a list of known assets that would require localization. One way to go ab
 These assets seem like they *should* be localized, but aren't. However, logic could be added to enable these to be localized in non-English languages.
 * KEYBOARD.TXT
 * SIDSEARCH.TXT
+* All *.HTML files
